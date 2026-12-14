@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReelDeck — Free Shorts &amp; Reels Video Player for Pinterest, X (Twitter) &amp; Reddit + Auto-Fit PiP</title>
+  <meta name="description" content="Scroll Pinterest boards &amp; video pins, X (Twitter) creator media tabs, and Reddit video feeds like YouTube Shorts. Includes zero-crop auto-fit Picture-in-Picture (9:16 to 16:9), ReplayGain loudness leveling, silent-clip skip, and low-RAM smart preloading.">
+  <meta name="keywords" content="Pinterest Shorts player, Pinterest Reels scroll extension, Twitter X media video player, Reddit video shorts extension, floating Picture in Picture Shorts, auto-fit PiP browser extension, ReelDeck">
+  <meta name="author" content="ArTazmir">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://artazmir1.github.io/reeldeck/">
+
+  <!-- Open Graph / Social Search Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://artazmir1.github.io/reeldeck/">
+  <meta property="og:title" content="ReelDeck — Shorts &amp; Reels Player for Pinterest, X &amp; Reddit (Auto-Fit PiP)">
+  <meta property="og:description" content="Turn messy Pinterest, X (Twitter) &amp; Reddit video timelines into a smooth vertical Shorts player with zero-crop 9:16 ↔ 16:9 floating Picture-in-Picture.">
+  <meta property="og:image" content="https://artazmir1.github.io/reeldeck/og-banner-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ReelDeck — Shorts &amp; Reels Player for Pinterest, X &amp; Reddit (PiP)">
+  <meta name="twitter:description" content="Scroll Pinterest, X &amp; Reddit videos like YouTube Shorts with auto-fit Picture-in-Picture, 90° rotation, ReplayGain sound &amp; low-RAM smart cache.">
+  <meta name="twitter:image" content="https://artazmir1.github.io/reeldeck/og-banner-1200x630.png">
+
+  <link rel="icon" type="image/png" href="./icon-128.png">
+
+  <!-- Structured Data (JSON-LD SoftwareApplication + FAQPage for Google Rich Results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "ReelDeck: Shorts & Reels Player for Pinterest, X & Reddit (PiP)",
+        "alternateName": "ReelDeck",
+        "operatingSystem": "Windows, macOS, Linux, ChromeOS",
+        "applicationCategory": "BrowserApplication",
+        "softwareVersion": "2.4.1",
+        "url": "https://artazmir1.github.io/reeldeck/",
+        "image": "https://artazmir1.github.io/reeldeck/og-banner-1200x630.png",
+        "screenshot": [
+          "https://artazmir1.github.io/reeldeck/screenshot-1-player-1280x800.png",
+          "https://artazmir1.github.io/reeldeck/screenshot-2-pip-1280x800.png",
+          "https://artazmir1.github.io/reeldeck/screenshot-3-features-1280x800.png"
+        ],
+        "description": "Free browser extension that transforms Pinterest boards & pins, X (Twitter) creator media tabs & timelines, and Reddit video feeds into a continuous YouTube Shorts-style vertical video player with automatic 9:16 to 16:9 floating Picture-in-Picture.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "ArTazmir",
+          "email": "mailto:artazmir@gmail.com"
+        },
+        "featureList": [
+          "Continuous Shorts & Reels vertical scrolling on Pinterest, X (Twitter), and Reddit",
+          "Zero-crop Auto-Fit Floating Picture-in-Picture (9:16 portrait to 16:9 landscape auto-morph)",
+          "Auto-skip silent or audio-free video clips",
+          "Track-level ReplayGain loudness normalization without mid-clip pumping",
+          "Low-RAM sliding-window video preloader with 64 MB budget mode",
+          "2-Column Apple Stacked Card Deck sidebar for desktop browsers",
+          "90-degree video rotation, A-B loop, frame stepping, and Find Similar visual search",
+          "100% local settings with zero tracking, zero ads, and storage-only permission"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I scroll Pinterest videos like YouTube Shorts on PC?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Install ReelDeck, open any Pinterest board, section, home feed, search result, or video pin, and click the Shorts button or press Alt+Shift+P. Scroll your mouse wheel or press Up/Down arrows to watch every video continuously without clicking Back."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does ReelDeck work on X (Twitter) Media tabs and Reddit video feeds?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. ReelDeck natively supports Pinterest boards, profiles, home feeds & related pins, X (Twitter) creator Media tabs, bookmarks & timelines, and Reddit subreddits, profiles & home feeds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Auto-Fit Floating Picture-in-Picture work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Press P while playing any Short to pop out a floating mini player you can keep over other tabs or apps. It scrolls Shorts with your mouse wheel, lets you Like with instant toast confirmation, hides all buttons when your mouse moves away, and automatically reshapes the floating window between 9:16 portrait and 16:9 widescreen clips without cropping or black bars."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does ReelDeck collect personal data or browsing history?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. ReelDeck only requests Chrome's local storage permission to save your playback settings on your device. It has zero analytics, zero ads, and never transmits data to any developer server."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --text: #111318;
+      --muted: #525968;
+      --border: #e3e6ef;
+      --accent: #e60023;
+      --accent-dark: #c4001e;
+      --accent-soft: #ffeef1;
+      --shadow: 0 14px 36px rgba(17, 19, 24, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .nav-links { display: flex; gap: 20px; align-items: center; font-size: 14px; font-weight: 600; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .hero {
+      padding: 64px 0 42px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 auto 16px;
+      max-width: 820px;
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+    .hero p {
+      margin: 0 auto 28px;
+      max-width: 680px;
+      font-size: 17px;
+      color: var(--muted);
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 120ms ease, background 120ms ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .hero-shot {
+      width: 100%;
+      max-width: 980px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: block;
+      margin: 0 auto;
+    }
+    section { padding: 48px 0; }
+    h2 {
+      font-size: clamp(24px, 3.2vw, 34px);
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+    }
+    .lead { color: var(--muted); margin: 0 0 28px; max-width: 680px; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .shots-grid img {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: block;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+    }
+    .faq-item h3 { margin: 0 0 6px; font-size: 16px; }
+    .faq-item p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    footer a { color: var(--text); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="./">
+        <img src="./icon-128.png" alt="ReelDeck logo">
+        <span>ReelDeck</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pip">Auto-Fit PiP</a>
+        <a href="#faq">FAQ</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Free Browser Extension · v2.4.1</span>
+      <h1>Scroll Pinterest, X (Twitter) &amp; Reddit Videos Like YouTube Shorts</h1>
+      <p>Stop clicking Back after every single video pin or timeline clip. ReelDeck turns Pinterest boards, X creator Media tabs, and Reddit video feeds into one smooth vertical Shorts player with automatic 9:16 ↔ 16:9 Floating Picture-in-Picture.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#install">Get ReelDeck Free (Edge / Chrome / Opera)</a>
+        <a class="btn btn-secondary" href="./privacy.html">100% Local Privacy Policy</a>
+      </div>
+      <img class="hero-shot" src="./screenshot-1-player-1280x800.png" alt="ReelDeck vertical Shorts video player with 2-column Apple stacked card deck on Pinterest, X and Reddit" width="1280" height="800">
+    </section>
+
+    <section id="features">
+      <h2>Built for Effortless Short-Form Watching on Desktop</h2>
+      <p class="lead">Everything creators, motion designers, and everyday viewers actually need — zero clutter, zero ads, and minimal memory footprint.</p>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Continuous Vertical Shorts Queue</h3>
+          <p>Open any Pinterest board, section, home feed, X (Twitter) Media tab, or Reddit subreddit and scroll video-to-video continuously with your mouse wheel or arrow keys.</p>
+        </article>
+        <article class="card">
+          <h3>Auto-Fit Floating PiP (Press P)</h3>
+          <p>Watch Shorts over any browser tab or desktop app. The floating window automatically reshapes between 9:16 portrait and 16:9 landscape videos with zero cropping or black bars.</p>
+        </article>
+        <article class="card">
+          <h3>2-Column Apple Stacked Deck</h3>
+          <p>See upcoming clips neatly stacked beside the player; only the active and hovered cards expand to full 9:16 thumbnails so you can jump to any clip instantly.</p>
+        </article>
+        <article class="card">
+          <h3>Auto-Skip Silent Clips (Press N)</h3>
+          <p>Automatically skips audio-free GIF-style videos and silent reels so every clip you watch has real sound — toggleable in one click.</p>
+        </article>
+        <article class="card">
+          <h3>Track-Level ReplayGain Audio</h3>
+          <p>Pre-analyzes track loudness before playback starts so quiet and loud reels stay evenly balanced without distracting mid-video volume pumping.</p>
+        </article>
+        <article class="card">
+          <h3>Low-RAM Smart Sliding Cache</h3>
+          <p>Buffers upcoming Shorts smoothly while freeing watched clips behind you (64 MB low-RAM mode) so even 20–30 minute X timelines stay cool and fast.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pip">
+      <h2>Multitask Without Cropping or Black Bars</h2>
+      <p class="lead">Resize freely, scroll with your mouse wheel, Like with live toast confirmation, and move your cursor away for 100% pure unobstructed video.</p>
+      <div class="shots-grid">
+        <img src="./screenshot-2-pip-1280x800.png" alt="ReelDeck zero-crop auto-fit Picture-in-Picture switching smoothly between 9:16 portrait and 16:9 landscape videos" width="1280" height="800" loading="lazy">
+        <img src="./screenshot-3-features-1280x800.png" alt="ReelDeck smart audio ReplayGain, low-RAM sliding preloader, and 90-degree rotation tools" width="1280" height="800" loading="lazy">
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>Supported Browsers &amp; Keyboard Shortcuts</h2>
+      <p class="lead">Compatible with Microsoft Edge, Google Chrome, Opera, Brave, and Vivaldi (Manifest V3, storage-only permission).</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Launch &amp; Navigate</h3>
+          <p><strong>Alt+Shift+P</strong> Open/Close · <strong>↑ / ↓ / Wheel</strong> Next &amp; Prev Short · <strong>Space</strong> Play/Pause · <strong>Q</strong> Toggle Side Card Deck</p>
+        </div>
+        <div class="card">
+          <h3>PiP, Display &amp; Audio</h3>
+          <p><strong>P</strong> Auto-Fit Floating PiP · <strong>R</strong> Rotate 90° (16:9 Cinema) · <strong>M</strong> Mute · <strong>N</strong> Skip Silent · <strong>T</strong> Light/Dark Screen</p>
+        </div>
+        <div class="card">
+          <h3>Creator &amp; Reference Tools</h3>
+          <p><strong>E</strong> Find Similar Visual Refs · <strong>H</strong> Clean View · <strong>L</strong> A–B Loop · <strong>, / .</strong> Frame Step · <strong>F</strong> Fullscreen</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>How do I scroll Pinterest videos like YouTube Shorts on PC?</h3>
+        <p>Open any Pinterest board, section, home feed, or video pin and click the ReelDeck Shorts button (or press <strong>Alt+Shift+P</strong>). Scroll your mouse wheel to move smoothly from video to video without ever clicking Back.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does ReelDeck also work on X (Twitter) and Reddit?</h3>
+        <p>Yes — ReelDeck works on X/Twitter creator Media tabs, profiles, bookmarks, and timelines as well as Reddit subreddits, profiles, and video feeds.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is ReelDeck completely free and private?</h3>
+        <p>Yes. ReelDeck is 100% free, stores preferences strictly locally on your device using only the <code>storage</code> permission, and never collects or transmits personal data.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>ReelDeck</strong> — Built by ArTazmir · <a href="./privacy.html">Privacy Policy</a> · <a href="./sitemap.xml">Sitemap</a> · Contact: <a href="mailto:artazmir@gmail.com">artazmir@gmail.com</a></p>
+    <p>Copyright &copy; 2026 ArTazmir. All Rights Reserved. ReelDeck is an independent browser extension and is not affiliated with Pinterest, X, or Reddit.</p>
+  </footer>
+</body>
+</html>
